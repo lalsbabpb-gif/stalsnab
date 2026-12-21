@@ -124,7 +124,7 @@ section{padding:64px 0}
 .price-tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
 .price-tab{padding:9px 16px;border:1.5px solid var(--border);border-radius:100px;background:#fff;font-size:.88rem;font-weight:600;color:var(--muted);cursor:pointer}
 .price-tab.active{border-color:var(--accent);background:#fef2f2;color:var(--accent)}
-.price-wrap{background:#fff;border:1px solid var(--border);border-radius:12px;overflow:hidden}
+.price-wrap{background:#fff;border:1px solid var(--border);border-radius:12px;overflow-x:auto}
 .price-table{width:100%;border-collapse:collapse}
 .price-table th{background:var(--bg-alt);text-align:left;font-size:.74rem;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);padding:10px 16px;font-weight:600}
 .price-table td{padding:11px 16px;border-top:1px solid var(--border);font-size:.92rem;vertical-align:middle}
@@ -147,15 +147,18 @@ section{padding:64px 0}
 .calc-box{background:var(--bg-alt);border:1px solid var(--border);border-radius:14px;padding:26px;max-width:620px}
 .calc-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px}
 .calc-field label{display:block;font-size:.76rem;font-weight:500;color:var(--muted);margin-bottom:4px}
-.calc-field select,.calc-field input{width:100%;background:#fff;border:1.5px solid var(--border);border-radius:8px;padding:10px 12px;color:var(--text);font-size:.9rem;font-family:inherit}
+.calc-field select,.calc-field input{width:100%;min-height:44px;background:#fff;border:1.5px solid #aeb9c8;border-radius:8px;padding:10px 12px;color:var(--text);font-size:1rem;font-family:inherit}
 .calc-field select:focus,.calc-field input:focus{outline:none;border-color:var(--accent)}
+.calc-field input[aria-invalid="true"]{border-color:var(--accent)}
 .calc-field.full{grid-column:1/-1}
 .calc-result{margin-top:18px;padding:14px 16px;background:#fff;border:1.5px solid var(--border);border-radius:10px;display:flex;justify-content:space-between;align-items:center;gap:12px}
 .calc-result-label{font-size:.86rem;color:var(--muted)}
-.calc-result-value{font-size:1.3rem;font-weight:700;color:var(--navy);text-align:right}
+.calc-result-value{font-size:1.3rem;font-weight:700;color:var(--navy);text-align:right;overflow-wrap:anywhere;min-width:0}
 .calc-result-value small{display:block;font-size:.76rem;font-weight:500;color:var(--muted)}
 .calc-note{font-size:.78rem;color:var(--muted);margin-top:10px}
-.calc-actions{margin-top:16px}
+.calc-actions{margin-top:16px;display:flex;flex-wrap:wrap;gap:8px}
+.calc-actions .btn{min-height:44px}
+.calc-actions .btn:disabled{cursor:default}
 
 /* Form */
 .form-box{background:#fff;border:1px solid var(--border);border-radius:14px;padding:26px}
@@ -217,7 +220,7 @@ footer{border-top:1px solid var(--border);padding:26px 0;background:var(--bg-alt
 .footer-logo{display:flex;align-items:center;gap:10px}
 .footer-logo img{height:34px;border-radius:50%}
 .footer-copy{font-size:.8rem;color:var(--muted);text-align:right}
-.footer-copy a{text-decoration:underline;cursor:pointer;background:none;border:none;color:inherit;font:inherit;padding:0}
+.footer-copy button{text-decoration:underline;cursor:pointer;background:none;border:none;color:inherit;font:inherit;padding:0}
 .footer-req{font-size:.74rem;color:var(--muted);margin-top:14px;border-top:1px solid var(--border);padding-top:12px}
 
 .float-call{position:fixed;bottom:22px;right:22px;z-index:90;display:flex;align-items:center;gap:8px;background:var(--green);color:#fff;padding:12px 18px;border-radius:50px;font-weight:700;font-size:.88rem;box-shadow:0 6px 22px rgba(22,163,74,.35);transition:transform .2s}
@@ -247,7 +250,7 @@ dialog::backdrop{background:rgba(15,23,42,.55)}
   .header-call{display:flex}
 }
 @media(max-width:900px){
-  nav{display:none;position:absolute;top:76px;left:0;right:0;background:#fff;flex-direction:column;gap:0;padding:6px 20px 14px;border-bottom:1px solid var(--border);box-shadow:0 12px 24px rgba(0,0,0,.06)}
+  nav{display:none;position:absolute;top:76px;left:0;right:0;max-height:calc(100dvh - 76px);overflow-y:auto;background:#fff;flex-direction:column;gap:0;padding:6px 20px 14px;border-bottom:1px solid var(--border);box-shadow:0 12px 24px rgba(0,0,0,.06)}
   nav.open{display:flex}
   nav a{padding:13px 0;font-size:1rem;border-bottom:1px solid var(--border)}
   nav a:last-child{border-bottom:none}
@@ -265,6 +268,9 @@ dialog::backdrop{background:rgba(15,23,42,.55)}
   .product-img{height:auto;aspect-ratio:16/10}
   .form-grid,.contacts-grid{grid-template-columns:1fr}
   .calc-box,.form-box{padding:18px}
+  .price-table th,.price-table td{padding:8px}
+  .price-table .cost,.price-table .num{white-space:normal}
+  .price-ask{min-height:44px}
   .float-call span{display:none}
   .float-call{width:50px;height:50px;padding:0;justify-content:center;border-radius:50%}
   .footer-copy{text-align:left}
@@ -307,6 +313,7 @@ dialog::backdrop{background:rgba(15,23,42,.55)}
         <p class="hero-desc">Арматура, труба и сортовой прокат для строительных и производственных компаний. Работаем с юридическими лицами по договору.</p>
         <div class="hero-actions">
           <a href="#request" class="btn btn-accent">Получить КП</a>
+          <a href="#calc" class="btn btn-outline">Рассчитать вес</a>
         </div>
       </div>
       <div class="why-card">
@@ -368,10 +375,10 @@ dialog::backdrop{background:rgba(15,23,42,.55)}
     <div class="section-label">Прайс</div>
     <h2 class="section-title">Прайс-лист</h2>
     <p class="section-desc">Теоретический вес погонного метра и цена за тонну. Цены на металл меняются — уточняйте актуальную при заявке.</p>
-    <div class="price-tabs" id="price-tabs" role="tablist">
-      <button type="button" class="price-tab active" data-cat="armatura" role="tab">Арматура</button>
-      <button type="button" class="price-tab" data-cat="truba" role="tab">Труба круглая</button>
-      <button type="button" class="price-tab" data-cat="ugolok" role="tab">Уголок</button>
+    <div class="price-tabs" role="group" aria-label="Категории прайс-листа">
+      <button type="button" class="price-tab active" data-cat="armatura" aria-pressed="true" aria-controls="price-body">Арматура</button>
+      <button type="button" class="price-tab" data-cat="truba" aria-pressed="false" aria-controls="price-body">Труба круглая</button>
+      <button type="button" class="price-tab" data-cat="ugolok" aria-pressed="false" aria-controls="price-body">Уголок</button>
     </div>
     <div class="price-wrap">
       <table class="price-table">
@@ -383,7 +390,7 @@ dialog::backdrop{background:rgba(15,23,42,.55)}
       <p>Нужной позиции нет в списке или нужен другой объём? Напишите в заявке — рассчитаем и пришлём предложение.</p>
       <button type="button" class="btn btn-outline" id="price-download">Скачать прайс</button>
     </div>
-    <p class="calc-note" id="price-msg"></p>
+    <p class="calc-note" id="price-msg" role="status"></p>
   </div>
 </section>
 
@@ -393,7 +400,7 @@ dialog::backdrop{background:rgba(15,23,42,.55)}
     <div class="section-label">Расчёт</div>
     <h2 class="section-title">Калькулятор веса</h2>
     <p class="section-desc">Теоретический вес по размерам. Фактический вес зависит от допусков — для точного КП оставьте заявку.</p>
-    <div class="calc-box">
+    <form class="calc-box" id="weight-calculator" novalidate>
       <div class="calc-grid">
         <div class="calc-field full">
           <label for="calc-type">Вид проката</label>
@@ -401,7 +408,7 @@ dialog::backdrop{background:rgba(15,23,42,.55)}
             <option value="armatura">Арматура</option>
             <option value="truba">Труба круглая</option>
             <option value="proftruba">Труба профильная</option>
-            <option value="ugolok">Уголок равнополочный</option>
+            <option value="ugolok">Уголок</option>
           </select>
         </div>
       </div>
@@ -409,22 +416,24 @@ dialog::backdrop{background:rgba(15,23,42,.55)}
       <div class="calc-grid">
         <div class="calc-field">
           <label for="calc-length">Длина одной штуки, м</label>
-          <input type="number" id="calc-length" value="11.7" min="0.1" step="0.1" inputmode="decimal">
+          <input type="text" id="calc-length" value="11,7" inputmode="decimal" aria-describedby="calc-note">
         </div>
         <div class="calc-field">
           <label for="calc-qty">Количество, шт</label>
-          <input type="number" id="calc-qty" value="10" min="1" step="1" inputmode="numeric">
+          <input type="text" id="calc-qty" value="10" inputmode="numeric" aria-describedby="calc-note">
         </div>
       </div>
       <div class="calc-result" aria-live="polite">
         <div class="calc-result-label">Теоретический вес</div>
         <div class="calc-result-value"><span id="calc-result">—</span><small id="calc-sub"></small></div>
       </div>
-      <p class="calc-note" id="calc-note"></p>
+      <p class="calc-note" id="calc-note" role="status"></p>
       <div class="calc-actions">
-        <button type="button" class="btn btn-accent" id="calc-to-form">Добавить расчёт в заявку</button>
+        <button type="submit" class="btn btn-accent" id="calc-submit" disabled>Рассчитать</button>
+        <button type="button" class="btn btn-outline" id="calc-to-form" disabled>Добавить расчёт в заявку</button>
       </div>
-    </div>
+      <noscript><p class="calc-note">Для расчёта веса включите JavaScript.</p></noscript>
+    </form>
   </div>
 </section>
 
@@ -506,9 +515,10 @@ dialog::backdrop{background:rgba(15,23,42,.55)}
           <span>Я даю согласие на обработку персональных данных в соответствии с <a href="#privacy" data-open-privacy>политикой конфиденциальности</a>.</span>
         </label>
         <div class="form-submit">
-          <button type="submit" class="btn btn-accent" id="f-submit">Отправить заявку</button>
+          <button type="submit" class="btn btn-accent" id="f-submit" disabled>Подготовить заявку для WhatsApp</button>
         </div>
         <div class="form-status" id="form-status" role="status" aria-live="polite"></div>
+        <noscript><p>Чтобы оставить заявку, позвоните по номеру <a href="tel:+79205076413">+7 (920) 507-64-13</a>.</p></noscript>
       </form>
     </div>
   </div>
@@ -590,8 +600,8 @@ dialog::backdrop{background:rgba(15,23,42,.55)}
 
 <button type="button" class="fab" id="fab" aria-label="Связаться с нами" title="Связаться с нами"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.4 8.4 0 0 1-12.4 7.4L3 20.5l1.6-5.4A8.4 8.4 0 1 1 21 11.5z"/></svg></button>
 
-<dialog id="privacy">
-  <div class="dlg-head"><h2>Политика конфиденциальности</h2><button type="button" class="dlg-close" id="privacy-close" aria-label="Закрыть">×</button></div>
+<dialog id="privacy" aria-labelledby="privacy-title">
+  <div class="dlg-head"><h2 id="privacy-title">Политика конфиденциальности</h2><button type="button" class="dlg-close" id="privacy-close" aria-label="Закрыть">×</button></div>
   <div class="dlg-body">
     <p>Настоящая политика определяет порядок обработки персональных данных посетителей сайта ООО «СТАЛЬСНАБ» (ИНН 4825140510, ОГРН 1204800012009, г. Липецк, ул. Римского-Корсакова, стр. 8Б, офис 6) — далее «Оператор».</p>
     <h3>1. Какие данные мы собираем</h3>
@@ -609,8 +619,8 @@ dialog::backdrop{background:rgba(15,23,42,.55)}
   </div>
 </dialog>
 
-<dialog id="call-dlg">
-  <div class="dlg-head"><h2>Связаться с нами</h2><button type="button" class="dlg-close" id="call-close" aria-label="Закрыть">×</button></div>
+<dialog id="call-dlg" aria-labelledby="call-title">
+  <div class="dlg-head"><h2 id="call-title">Связаться с нами</h2><button type="button" class="dlg-close" id="call-close" aria-label="Закрыть">×</button></div>
   <div class="dlg-body" style="max-height:none">
     <div class="call-num">+7 (920) 507-64-13</div>
     <div class="call-actions">
@@ -626,23 +636,20 @@ dialog::backdrop{background:rgba(15,23,42,.55)}
 
 <script>
 /* ============ НАСТРОЙКИ ОТПРАВКИ ЗАЯВОК ============
-   Укажите ОДИН из вариантов (иначе заявка уходит через WhatsApp):
-   endpoint — адрес сервиса форм (Formspree, Web3Forms, свой сервер): принимает JSON POST.
-   telegramToken + telegramChatId — прямая отправка в Telegram-бота
-     (токен виден в коде страницы, лучше использовать endpoint/прокси).
+   endpoint — адрес сервиса форм, принимающего JSON POST. Храните токены на сервере.
    metrikaId — номер счётчика Яндекс.Метрики (необязательно).
-   whatsapp — номер для резервной отправки заявки. */
+   whatsapp — номер для отправки заявки, пока endpoint не настроен. */
 const CONFIG = {
   endpoint: '',
-  telegramToken: '',
-  telegramChatId: '',
   metrikaId: '',
   whatsapp: '79205076413'
 };
 
+const $ = id => document.getElementById(id);
+
 /* ---------- Меню ---------- */
-const burger = document.getElementById('burger');
-const nav = document.getElementById('nav');
+const burger = $('burger');
+const nav = $('nav');
 function setMenu(open){
   nav.classList.toggle('open', open);
   burger.classList.toggle('open', open);
@@ -651,102 +658,158 @@ function setMenu(open){
 }
 burger.addEventListener('click', () => setMenu(!nav.classList.contains('open')));
 nav.querySelectorAll('a').forEach(a => a.addEventListener('click', () => setMenu(false)));
+document.addEventListener('keydown', e => {
+  if(e.key !== 'Escape' || !nav.classList.contains('open')) return;
+  setMenu(false);
+  burger.focus();
+});
 
 /* ---------- Калькулятор ---------- */
 const REBAR = {6:0.222,8:0.395,10:0.617,12:0.888,14:1.21,16:1.58,18:2.0,20:2.47,22:2.98,25:3.85,28:4.83,32:6.31,36:7.99,40:9.87};
-const STEEL = 7.85; // кг/дм³
+const formatCalc = new Intl.NumberFormat('ru-RU', {maximumFractionDigits: 3}).format;
+const formatSize = value => String(value).replace('.', ',');
 const CALC = {
-  armatura: { name:'Арматура', form:'Арматура', len:11.7,
+  armatura: { form:'Арматура', len:11.7,
     fields:[['d','Диаметр, мм',12]],
     perM:v => REBAR[v.d] || v.d*v.d*0.00617,
-    desc:v => `Арматура ⌀${v.d} мм` },
-  truba: { name:'Труба круглая', form:'Труба', len:6,
-    fields:[['d','Диаметр, мм',57],['s','Стенка, мм',3.5]],
-    valid:v => v.s>0 && v.d>2*v.s,
+    desc:v => `Арматура ⌀${formatSize(v.d)} мм` },
+  truba: { form:'Труба', len:6,
+    fields:[['d','Наружный диаметр, мм',57],['s','Стенка, мм',3.5]],
+    error:v => v.d <= 2*v.s ? 'Толщина стенки должна быть меньше половины наружного диаметра.' : '',
+    thickness:'s',
     perM:v => 0.02466*v.s*(v.d-v.s),
-    desc:v => `Труба ${v.d}×${v.s} мм` },
-  proftruba: { name:'Труба профильная', form:'Труба', len:6,
-    fields:[['a','Сторона A, мм',40],['b','Сторона B, мм',40],['s','Стенка, мм',2]],
-    valid:v => v.s>0 && v.a>2*v.s && v.b>2*v.s,
+    desc:v => `Труба круглая ${formatSize(v.d)}×${formatSize(v.s)} мм` },
+  proftruba: { form:'Труба', len:6,
+    fields:[['a','Наружная сторона A, мм',40],['b','Наружная сторона B, мм',40],['s','Стенка, мм',2]],
+    error:v => Math.min(v.a,v.b) <= 2*v.s ? 'Толщина стенки должна быть меньше половины меньшей стороны.' : '',
+    thickness:'s',
     perM:v => 0.0157*v.s*(v.a+v.b-2*v.s),
-    desc:v => `Труба проф. ${v.a}×${v.b}×${v.s} мм` },
-  ugolok: { name:'Уголок', form:'Сортовой прокат', len:6,
+    desc:v => `Труба профильная ${formatSize(v.a)}×${formatSize(v.b)}×${formatSize(v.s)} мм`,
+    note:'Расчёт без учёта радиусов скругления углов.' },
+  ugolok: { form:'Сортовой прокат', len:6,
     fields:[['a','Полка A, мм',50],['b','Полка B, мм',50],['t','Толщина, мм',5]],
-    valid:v => v.t>0 && v.a>v.t && v.b>v.t,
+    error:v => Math.min(v.a,v.b) <= v.t ? 'Толщина должна быть меньше ширины каждой полки.' : '',
+    thickness:'t',
     perM:v => 0.00785*v.t*(v.a+v.b-v.t),
-    desc:v => `Уголок ${v.a}×${v.b}×${v.t} мм` }
+    desc:v => `Уголок ${formatSize(v.a)}×${formatSize(v.b)}×${formatSize(v.t)} мм`,
+    note:'Расчёт без учёта радиусов скругления. Для швеллера и балки запросите расчёт в заявке.' }
 };
-const $ = id => document.getElementById(id);
-const calcType = $('calc-type'), calcFields = $('calc-fields');
+const calculator = $('weight-calculator');
+const calcType = $('calc-type');
+const calcFields = $('calc-fields');
+const calcLength = $('calc-length');
+const calcQty = $('calc-qty');
+const calcNote = $('calc-note');
+const calcResult = $('calc-result');
+const calcSub = $('calc-sub');
+const calcToForm = $('calc-to-form');
 let lastCalc = null;
 
-function renderFields(type, preset){
-  const cfg = CALC[type];
-  calcFields.innerHTML = '';
-  cfg.fields.forEach(([key,label,def]) => {
-    const wrap = document.createElement('div');
-    wrap.className = 'calc-field';
-    const val = preset && preset[key] != null ? preset[key] : def;
-    wrap.innerHTML = `<label for="cf-${key}">${label}</label><input type="number" id="cf-${key}" data-key="${key}" value="${val}" min="0.1" step="any" inputmode="decimal">`;
-    wrap.querySelector('input').addEventListener('input', calcWeight);
-    calcFields.appendChild(wrap);
-  });
-}
-function setCalc(type, preset){
-  calcType.value = type;
-  renderFields(type, preset);
-  $('calc-length').value = CALC[type].len;
+function setCalcType(){
+  const cfg = CALC[calcType.value];
+  calcFields.innerHTML = cfg.fields.map(([key,label,value]) => `
+    <div class="calc-field">
+      <label for="cf-${key}">${label}</label>
+      <input type="text" id="cf-${key}" data-key="${key}" inputmode="decimal"
+        value="${formatSize(value)}" aria-describedby="calc-note">
+    </div>`).join('');
+  calcLength.value = formatSize(cfg.len);
   calcWeight();
 }
-function calcWeight(){
-  const type = calcType.value, cfg = CALC[type];
-  const v = {};
-  calcFields.querySelectorAll('input').forEach(i => v[i.dataset.key] = parseFloat(i.value) || 0);
-  const L = parseFloat($('calc-length').value) || 0;
-  const q = parseFloat($('calc-qty').value) || 0;
-  const ok = L>0 && q>0 && Object.values(v).every(x => x>0) && (!cfg.valid || cfg.valid(v));
-  const note = $('calc-note');
-  if(!ok){
-    $('calc-result').textContent = '—'; $('calc-sub').textContent = '';
-    note.textContent = 'Проверьте размеры: значения должны быть положительными, а стенка — меньше половины сечения.';
-    lastCalc = null; return;
-  }
-  const perM = cfg.perM(v);
-  const kg = perM*L*q;
-  const t = kg/1000;
-  $('calc-result').textContent = t.toFixed(3).replace(/\.?0+$/,'') + ' т';
-  $('calc-sub').textContent = `${kg.toFixed(1)} кг · ${perM.toFixed(2)} кг/м`;
-  note.textContent = type==='ugolok' ? 'Расчёт без учёта радиусов скругления. Для швеллера и балки вес берём по ГОСТ — запросите расчёт в заявке.' : (type==='proftruba' ? 'Расчёт без учёта радиусов скругления углов.' : 'Плотность стали 7,85 т/м³.');
-  lastCalc = { type, v, L, q, t, desc: cfg.desc(v), form: cfg.form };
+
+function readDimension(input){
+  const value = input.value.trim().replace(',', '.');
+  return /^(?:\d+(?:\.\d+)?|\.\d+)$/.test(value) ? Number(value) : NaN;
 }
-calcType.addEventListener('change', () => setCalc(calcType.value));
-['calc-length','calc-qty'].forEach(id => $(id).addEventListener('input', calcWeight));
 
-/* ---------- Каталог: карточка открывает нужную вкладку прайса ---------- */
-document.querySelectorAll('.product-card').forEach(card => card.addEventListener('click', () => {
-  priceCat = card.dataset.type; renderPrice();
-  $('price').scrollIntoView({behavior:'smooth'});
-}));
+function formatWeight(value, unit){
+  return value < 0.001 ? `< 0,001 ${unit}` : `${formatCalc(value)} ${unit}`;
+}
 
-$('calc-to-form').addEventListener('click', () => {
-  if(!lastCalc){ calcWeight(); return; }
-  const c = lastCalc;
-  const tons = c.t.toFixed(3).replace(/\.?0+$/,'');
-  prefillRequest({ product:c.form, volume:`≈ ${tons} т`, comment:`${c.desc}, ${c.L} м × ${c.q} шт ≈ ${tons} т.` });
+function calcWeight(){
+  const cfg = CALC[calcType.value];
+  const dimensions = [...calcFields.querySelectorAll('input')];
+  const values = Object.fromEntries(dimensions.map(input => [input.dataset.key, readDimension(input)]));
+  const length = readDimension(calcLength);
+  const qtyText = calcQty.value.trim();
+  const qty = /^\d+$/.test(qtyText) ? Number(qtyText) : NaN;
+  const errors = new Map();
+  for(const input of dimensions){
+    const value = values[input.dataset.key];
+    if(!Number.isFinite(value) || value <= 0) errors.set(input, 'Укажите размеры больше нуля. Дробную часть можно отделить запятой или точкой.');
+  }
+  if(errors.size === 0 && cfg.error){
+    const message = cfg.error(values);
+    if(message) errors.set($('cf-'+cfg.thickness), message);
+  }
+  if(!Number.isFinite(length) || length <= 0) errors.set(calcLength, 'Укажите длину больше нуля.');
+  if(!Number.isSafeInteger(qty) || qty < 1) errors.set(calcQty, 'Укажите целое количество штук больше нуля.');
+
+  const perM = cfg.perM(values);
+  const kg = perM*length*qty;
+  if(errors.size === 0 && (!Number.isFinite(kg) || kg <= 0)) errors.set(calcLength, 'Не удалось рассчитать вес для этих значений. Проверьте размеры и количество.');
+  for(const input of [...dimensions, calcLength, calcQty]){
+    if(errors.has(input)) input.setAttribute('aria-invalid', 'true');
+    else input.removeAttribute('aria-invalid');
+  }
+
+  calcToForm.disabled = errors.size > 0;
+  if(errors.size > 0){
+    const [input, message] = errors.entries().next().value;
+    calcResult.textContent = '—';
+    calcSub.textContent = '';
+    calcNote.textContent = message;
+    lastCalc = null;
+    return input;
+  }
+
+  const total = formatWeight(kg, 'кг');
+  const tonnes = formatWeight(kg/1000, 'т');
+  calcResult.textContent = total;
+  calcSub.textContent = `${tonnes} · ${formatWeight(perM, 'кг/м')}`;
+  calcNote.textContent = cfg.note || 'Теоретический вес без учёта производственных допусков.';
+  lastCalc = {
+    product: cfg.form,
+    volume: kg < 1 ? total : `≈ ${total}`,
+    comment: `${cfg.desc(values)}, ${formatSize(length)} м × ${formatCalc(qty)} шт — ${total}.`
+  };
+  return null;
+}
+
+calcType.addEventListener('change', setCalcType);
+calculator.addEventListener('input', e => {
+  if(e.target.matches('input')) calcWeight();
+});
+calculator.addEventListener('submit', e => {
+  e.preventDefault();
+  const invalid = calcWeight();
+  if(invalid) invalid.focus();
+  else calcResult.focus();
+});
+calcResult.tabIndex = -1;
+calcToForm.addEventListener('click', () => {
+  if(lastCalc) prefillRequest(lastCalc);
 });
 
 /* ---------- Форма ---------- */
-const form = $('request-form'), status = $('form-status');
+const form = $('request-form'), status = $('form-status'), submitRequest = $('f-submit');
+const submitLabel = CONFIG.endpoint ? 'Отправить заявку' : submitRequest.textContent;
+function clearStatus(){
+  status.className = 'form-status';
+  status.textContent = '';
+}
 function prefillRequest({product, volume, comment}){
+  clearStatus();
   if(product) $('f-product').value = product;
   if(volume) $('f-volume').value = volume;
   if(comment){
     const ta = $('f-comment');
-    if(ta.value.includes(comment)) {} else ta.value = ta.value.trim() ? ta.value.trim()+'\n'+comment : comment;
+    if(!ta.value.split('\n').includes(comment)) ta.value = [ta.value.trim(), comment].filter(Boolean).join('\n');
   }
-  $('request').scrollIntoView({behavior:'smooth'});
-  setTimeout(() => $('f-company').focus({preventScroll:true}), 500);
+  $('f-company').focus({preventScroll:true});
+  $('request').scrollIntoView();
 }
+form.addEventListener('input', clearStatus);
 // маска телефона
 $('f-phone').addEventListener('input', e => {
   let d = e.target.value.replace(/\D/g,'');
@@ -780,30 +843,27 @@ async function deliver(f, text){
     if(!r.ok) throw new Error('endpoint '+r.status);
     return true;
   }
-  if(CONFIG.telegramToken && CONFIG.telegramChatId){
-    const r = await fetch(`https://api.telegram.org/bot${CONFIG.telegramToken}/sendMessage`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({chat_id:CONFIG.telegramChatId,text})});
-    if(!r.ok) throw new Error('telegram '+r.status);
-    return true;
-  }
-  return false; // отправка не настроена
+  return false;
 }
 let lastSubmit = 0;
 form.addEventListener('submit', async e => {
   e.preventDefault();
-  if(form.website.value) return; // honeypot
+  if(submitRequest.disabled || form.elements.website.value) return;
   const f = Object.fromEntries(new FormData(form).entries());
   delete f.website; delete f.consent;
   ['company','name','phone','email','volume','comment'].forEach(k => f[k] = (f[k]||'').trim());
-  if(!f.company || !f.name){ showStatus('err','Укажите компанию и контактное лицо.'); return; }
+  if(!f.company || !f.name){ showStatus('err','Укажите компанию и контактное лицо.'); $(f.company ? 'f-name' : 'f-company').focus(); return; }
   if(f.phone.replace(/\D/g,'').length < 11){ showStatus('err','Укажите телефон полностью: +7 (XXX) XXX-XX-XX.'); $('f-phone').focus(); return; }
-  if(!$('f-consent').checked){ showStatus('err','Подтвердите согласие на обработку персональных данных.'); return; }
+  if(!$('f-email').validity.valid){ showStatus('err','Проверьте адрес электронной почты.'); $('f-email').focus(); return; }
+  if(!$('f-consent').checked){ showStatus('err','Подтвердите согласие на обработку персональных данных.'); $('f-consent').focus(); return; }
   if(Date.now()-lastSubmit < 20000){ showStatus('warn','Подождите немного перед повторной отправкой.'); return; }
   const text = buildMessage(f);
-  const btn = $('f-submit'); btn.disabled = true; btn.textContent = 'Отправляем…';
+  submitRequest.disabled = true;
+  submitRequest.textContent = CONFIG.endpoint ? 'Отправляем…' : 'Готовим сообщение…';
   try{
     const sent = await deliver(f, text);
-    lastSubmit = Date.now();
     if(sent){
+      lastSubmit = Date.now();
       showStatus('ok','<strong>Заявка принята.</strong> Мы свяжемся с вами в ближайшее время.');
       if(window.ym && CONFIG.metrikaId) ym(CONFIG.metrikaId,'reachGoal','lead');
       form.reset();
@@ -815,7 +875,8 @@ form.addEventListener('submit', async e => {
   }catch(err){
     showStatus('err','Не удалось отправить заявку. Позвоните нам: <a href="tel:+79205076413"><strong>+7 (920) 507-64-13</strong></a>.');
   }finally{
-    btn.disabled = false; btn.textContent = 'Отправить заявку';
+    submitRequest.disabled = false;
+    submitRequest.textContent = submitLabel;
   }
 });
 
@@ -841,20 +902,21 @@ if(CONFIG.metrikaId){
 const callDlg = $('call-dlg');
 const inFrame = (() => { try { return window.self !== window.top; } catch(e) { return true; } })();
 const touch = window.matchMedia && matchMedia('(pointer:coarse)').matches;
-document.querySelectorAll('a[href^="tel:"]').forEach(a => a.addEventListener('click', e => {
+document.addEventListener('click', e => {
+  if(!e.target.closest('a[href^="tel:"]')) return;
   // на настоящем сайте с телефона — сразу набор номера; в предпросмотре и на компьютере — окно с номером
   if(touch && !inFrame) return;
   e.preventDefault();
   $('call-hint').textContent = '';
   callDlg.showModal();
-}));
+});
 $('call-go').addEventListener('click', () => {
   const url = 'tel:+79205076413';
   try{ window.top.location.href = url; }catch(e){ try{ window.location.href = url; }catch(e2){} }
   setTimeout(() => { if(document.visibilityState === 'visible') $('call-hint').textContent = 'Если набор не открылся, наберите номер вручную или скопируйте его кнопкой ниже.'; }, 900);
 });
 $('fab').addEventListener('click', () => { $('call-hint').textContent = ''; callDlg.showModal(); });
-$('call-req').addEventListener('click', () => { callDlg.close(); $('request').scrollIntoView({behavior:'smooth'}); });
+$('call-req').addEventListener('click', () => { callDlg.close(); prefillRequest({}); });
 $('call-close').addEventListener('click', () => callDlg.close());
 callDlg.addEventListener('click', e => { if(e.target===callDlg) callDlg.close(); });
 $('call-copy').addEventListener('click', async () => {
@@ -883,9 +945,15 @@ function renderPrice(){
     if(ask) ask.addEventListener('click', () => prefillRequest({ product:r.form, comment:`Прошу цену: ${r.name}.` }));
     body.appendChild(tr);
   });
-  document.querySelectorAll('.price-tab').forEach(b => { b.classList.toggle('active', b.dataset.cat===priceCat); b.setAttribute('aria-selected', b.dataset.cat===priceCat); });
+  document.querySelectorAll('.price-tab').forEach(b => { b.classList.toggle('active', b.dataset.cat===priceCat); b.setAttribute('aria-pressed', b.dataset.cat===priceCat); });
 }
 document.querySelectorAll('.price-tab').forEach(b => b.addEventListener('click', () => { priceCat = b.dataset.cat; renderPrice(); }));
+document.querySelectorAll('.product-card').forEach(card => card.addEventListener('click', () => {
+  priceCat = card.dataset.type;
+  renderPrice();
+  document.querySelector('.price-tab.active').focus({preventScroll:true});
+  $('price').scrollIntoView();
+}));
 $('price-download').addEventListener('click', async () => {
   const rows = [['Позиция','Вес 1 м, кг','Цена, руб/т']];
   Object.values(PRICE_ROWS).flat().forEach(r => rows.push([r.name, r.perM.toFixed(2).replace('.',','), PRICES[r.key] ? PRICES[r.key] : 'по запросу']));
@@ -896,15 +964,18 @@ $('price-download').addEventListener('click', async () => {
       const a = document.createElement('a');
       a.href = URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));
       a.download = 'prajs-stalsnab.csv'; document.body.appendChild(a); a.click(); a.remove();
-      msg.textContent = 'Прайс сохранён в файл prajs-stalsnab.csv.'; return;
+      setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+      msg.textContent = 'Началась загрузка файла prajs-stalsnab.csv.'; return;
     }catch(e){}
   }
   try{ await navigator.clipboard.writeText(rows.map(r => r.join('\t')).join('\n')); msg.textContent = 'Прайс скопирован — вставьте его в Excel или заметки.'; }
   catch(e){ msg.textContent = 'Не удалось скачать прайс. Оставьте заявку — пришлём его на почту или в мессенджер.'; }
 });
 renderPrice();
-
-setCalc('armatura');
+setCalcType();
+$('calc-submit').disabled = false;
+submitRequest.textContent = submitLabel;
+submitRequest.disabled = false;
 </script>
 </body>
 </html>
